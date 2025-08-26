@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block title %}Ana Sayfa{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>Hoş geldiniz, {{ user.username }}</h3>
+    <p><strong>Yaş:</strong> {{ user.age or '-' }} &nbsp; <strong>Şehir:</strong> {{ user.city or '-' }}</p>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Test</h5>
+        <p>Profil bilgilerine dayanan manuel test. Testi tamamladıktan sonra Alzheimer skorun burada görünecek.</p>
+        <a href="{{ url_for('test') }}" class="btn btn-primary">Test Yap</a>
+        {% if user.last_score %}
+          <div class="mt-3">
+            <strong>Son Alzheimers Skoru:</strong> {{ "%.1f"|format(user.last_score) }} ({{ user.last_score_date.strftime('%Y-%m-%d') if user.last_score_date }})
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Oyun Tavsiyeleri</h5>
+        <p>Hafıza eğitici oyunlar:</p>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-secondary" href="/games/memory">Memory Match</a>
+          <a class="btn btn-outline-secondary" href="/games/simon">Simon Color</a>
+          <a class="btn btn-outline-secondary" href="/games/sequence">Sequence Recall</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5>Yapılacaklar</h5>
+        <div id="todo-app">
+          <div class="input-group mb-2">
+            <input id="todo-input" class="form-control" placeholder="Yeni iş...">
+            <button id="todo-add" class="btn btn-primary">Ekle</button>
+          </div>
+          <ul id="todo-list" class="list-group"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <h6>Profil Özeti</h6>
+      <ul>
+        <li>Kızlık soyadı: {{ user.maiden_name or '-' }}</li>
+        <li>Eş: {{ user.spouse_name or '-' }} ({{ user.spouse_age or '-' }})</li>
+        <li>Çocuklar: {{ user.children_list()|join(', ') if user.children_list() else '-' }}</li>
+        <li>Torunlar: {{ user.grandchildren_list()|join(', ') if user.grandchildren_list() else '-' }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

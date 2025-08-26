@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block title %}Kayıt{% endblock %}
+{% block content %}
+<h2>Kayıt Ol</h2>
+<form method="post" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Kullanıcı adı (e-posta veya isim)</label>
+    <input class="form-control" name="username" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Şifre</label>
+    <input type="password" class="form-control" name="password" required>
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Yaş</label>
+    <input class="form-control" name="age" type="number" min="0">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Kızlık soyadı</label>
+    <input class="form-control" name="maiden_name">
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Eşinin adı</label>
+    <input class="form-control" name="spouse_name">
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Eşin yaşı</label>
+    <input class="form-control" name="spouse_age" type="number" min="0">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Yaşadığı şehir</label>
+    <input class="form-control" name="city">
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Çocuk sayısı</label>
+    <input class="form-control" name="children_count" type="number" min="0">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Çocukların adları (virgülle ayrılmış)</label>
+    <input class="form-control" name="children_names" placeholder="Ahmet, Ayşe">
+  </div>
+
+  <div class="col-md-2">
+    <label class="form-label">Torun sayısı</label>
+    <input class="form-control" name="grandchildren_count" type="number" min="0">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Torunların adları (virgülle ayrılmış)</label>
+    <input class="form-control" name="grandchildren_names" placeholder="Ali, Ece">
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary">Kayıt Ol</button>
+    <a class="btn btn-link" href="{{ url_for('login') }}">Zaten hesabın var mı?</a>
+  </div>
+</form>
+{% endblock %}

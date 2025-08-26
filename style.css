@@ -1,0 +1,8 @@
+.mem-card { user-select: none; margin:4px; }
+.mem-card .card-body { font-size: 24px; height: 40px; display:flex; align-items:center; justify-content:center; }
+.simon-btn { width:110px; height:70px; border: none; color: white; font-weight: bold; }
+.simon-btn[data-color="red"] { background:#e74c3c; color:white; }
+.simon-btn[data-color="green"] { background:#27ae60; color:white; }
+.simon-btn[data-color="blue"] { background:#2980b9; color:white; }
+.simon-btn[data-color="yellow"] { background:#f1c40f; color:black; }
+.simon-btn.active { box-shadow:0 0 12px rgba(0,0,0,0.3); transform: scale(1.03); }

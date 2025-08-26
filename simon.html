@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}Simon{% endblock %}
+{% block content %}
+<h3>Simon - Renk dizisini tekrarla</h3>
+<p>Görünen diziyi takip et ve tekrarla.</p>
+<div id="simon-container" class="d-flex gap-2">
+  <button class="simon-btn btn" data-color="red">KIRMIZI</button>
+  <button class="simon-btn btn" data-color="green">YEŞİL</button>
+  <button class="simon-btn btn" data-color="blue">MAVİ</button>
+  <button class="simon-btn btn" data-color="yellow">SARI</button>
+</div>
+<div class="mt-3"><button id="simon-start" class="btn btn-primary">Başlat</button></div>
+{% endblock %}
